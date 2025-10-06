@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Store extends Model
+{
+    use HasFactory;
+
+    
+
+    // الحقول المسموح نعمل لها insert/update
+    protected $filable = [
+        'name',
+        'slug',
+        'description',
+        'logo_image',
+        'cover_image',
+        'status',
+    ];
+     public function products()
+    {
+        return $this->hasMany(Product::class);
+    }
+}
